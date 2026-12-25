@@ -231,6 +231,8 @@ input,select,textarea{font-size:16px;color:var(--ink);background:var(--card);bor
     <div><span>Saitama</span><span class="t" style="background:#e0607a;width:75%"></span><span>150 XP</span></div>
     <div><span>Morgenroutine</span><span class="t" style="background:#f0b43c;width:50%"></span><span>100 XP</span></div>
     <div><span>CrossFit</span><span class="t" style="background:#4fb38a;width:60%"></span><span>10–20 XP je Runde</span></div>
+    <div><span>Padel</span><span class="t" style="background:#B8843A;width:50%"></span><span>50 XP je 30 Min</span></div>
+    <div><span>Laufen</span><span class="t" style="background:#2F8F83;width:40%"></span><span>10 XP je km</span></div>
     <div><span>Tag ohne Training</span><span class="t" style="background:var(--ink);width:25%"></span><span>−50 XP</span></div>
   </div>
   <p class="mute" style="font-size:13px;margin:14px 0 0">Im Gym bringt jede Übung bei acht Übungen bis zu 25 XP: 25, wenn du dich gegenüber dem letzten Mal gesteigert hast, 15, wenn du gleich geblieben bist, und 10, wenn es weniger war. Verglichen wird das insgesamt bewegte Gewicht aller Sätze, also Wiederholungen mal Gewicht. Bei Übungen ohne Gewicht zählen die Wiederholungen. Bei der ersten Einheit einer Übung gibt es die vollen 25. Bei CrossFit hat jedes Workout einen eigenen Wert je Runde, sodass eine solide Leistung etwa 100 bis 150 XP bringt. Bei Open 12.1 gibt es 1 XP je Burpee. Morgenroutine und Saitama geben anteilig XP, wenn du nicht alles schaffst. Für jeden Tag ohne Training werden um Mitternacht 50 XP abgezogen, dadurch kannst du Level und Klasse auch wieder verlieren. Die Klassen sind Novize, Athlet ab Level 10, Gladiator ab Level 25 und Titan ab Level 40.</p>
@@ -447,9 +449,12 @@ const CAT={
   gym:{name:'Gym Workout',col:'#3D72C8'},
   cf:{name:'CrossFit',col:'#4F8A2E'},
   morning:{name:'Morgenroutine',col:'#D9A21E'},
-  opm:{name:'Saitama',col:'#C8373A'}
+  opm:{name:'Saitama',col:'#C8373A'},
+  padel:{name:'Padel',col:'#B8843A'},
+  run:{name:'Laufen',col:'#2F8F83'}
 };
-const CATS=['gym','cf','morning','opm'];
+const CATS=['gym','cf','morning','opm','padel','run'];
+const PADEL=[[30,50],[60,100],[90,150]];
 const OPM={name:'Saitama',tag:'100 Liegestütze, 100 Sit-ups, 100 Kniebeugen, 10 km',goals:['100 Liegestütze','100 Sit-ups','100 Kniebeugen','10 km Laufen']};
 const DEFSESS=[{id:'gk',name:'GK Gym',ex:[{n:'Bankdrücken',g:'Brust'},{n:'Vertikales Drücken oder Butterfly',g:'Brust'},{n:'Dips',g:'Brust'},{n:'Latziehen oder Zug am Turm',g:'Lat'},{n:'Rudern',g:'Rücken'},{n:'Shrugs am Turm oder Seitheben',g:'Schulter'},{n:'Kabel über Kopf (Samurai)',g:'Trizeps'},{n:'SZ-Curls oder Bizepsmaschine',g:'Bizeps'}]}];
 const EQ={stange:'Klimmzugstange',seil:'Springseil',kb:'Kettlebell',lh:'Langhantel',box:'Box',ball:'Medizinball',lauf:'Laufstrecke'};
@@ -498,13 +503,15 @@ function px(map,pal,o){
   }
   return '<svg class="'+(o.cls||'px')+'" viewBox="0 0 '+(w+2*P)+' '+(h+2*P)+'" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>';
 }
-const PAL={k:'#3A3540',K:'#1E1B22',i:'#4C5566',l:'#B7C0CC',d:'#2F3440',y:'#E8BE3C',Y:'#FFF1A8',g:'#6FA046',G:'#3F6E2C',w:'#F4ECD8',s:'#D8CBAE'};
+const PAL={b:'#3D72C8',h:'#6A4127',r:'#C8373A',k:'#3A3540',K:'#1E1B22',i:'#4C5566',l:'#B7C0CC',d:'#2F3440',y:'#E8BE3C',Y:'#FFF1A8',g:'#6FA046',G:'#3F6E2C',w:'#F4ECD8',s:'#D8CBAE'};
 const ICON={
   gym:['............','............','............','.kk......kk.','kllk....kllk','klikkkkkkilk','kiillllllilk','kiikkkkkkiik','kiik....kiik','.kk......kk.','............','............'],
   cf:['............','...kkkkkk...','..kk....kk..','..k......k..','..kk....kk..','.kkkkkkkkkk.','kllliiiiiiik','kliiiiiiiiik','kiiiiiiiiiik','kiiiiiiiiddk','.kddddddddk.','..kkkkkkkk..'],
   morning:['............','......y.....','..y.......y.','....yyyy....','...yYYYYy...','y..yYYYYy..y','...yYYYYy...','gggg....gggg','GGGGggggGGGG','GGGGGGGGGGGG','GGGGGGGGGGGG','GGGGGGGGGGGG'],
   opm:['y..........y','.y........y.','..kkkkkkkk..','.kwwkwwkwwk.','.kwwkwwkwwk.','.kssssssssk.','.kwwwwwwwwk.','.kwwwwwwwwk.','..kwwwwwwk..','...kssssk...','...kwwwwk...','...kkkkkk...']
 };
+ICON.padel=['..kkkkkk....','.kbbbbbbk...','kbbwbbwbbk..','kbbbbbbbbk..','kbwbbwbbwk..','kbbbbbbbbk..','.kbbwbbwk...','..kbbbbk....','...khhk..yy.','...khhk.yYYy','...khhk.yYYy','...kkkk..yy.'];
+ICON.run=['............','............','............','............','.....kkk....','....krrrk...','s..krrwrrk..','..krrrwrrrkk','s.krrrrrrrrk','..kwwwwwwwwk','...kkkkkkkk.','............'];
 const catIcon=c=>c==='opm'?headIcon():px(ICON[c],PAL,{cls:'pxi'});
 const FIG={
   front:['.....hh.....','....hhhh....','....hhhh....','.....hh.....','..ssccccss..','.bbccccccbb.','.bbaaaaaabb.','.ff.aaaa.ff.','.ff.aaaa.ff.','....pppp....','...ll..ll...','...ll..ll...','...ll..ll...','...nn..nn...','...nn..nn...','...nn..nn...'],
@@ -513,7 +520,7 @@ const FIG={
 const FIGK={s:'schultern',c:'brust',b:'bizeps',a:'bauch',l:'beine',r:'ruecken',t:'trizeps',g:'po',w:'waden'};
 const BACKV={ruecken:1,trizeps:1,po:1,waden:1};
 function mgIcon(k,cls){const v=BACKV[k]?'back':'front',pal={};'hscbafplnrtgwx'.split('').forEach(ch=>pal[ch]=FIGK[ch]===k?'#C8373A':(ch==='h'?'#8B8170':'#B9AE97'));if(v==='front'&&k==='beine')pal.l='#C8373A';return px(FIG[v],pal,{cls:'mg'+(cls?' '+cls:'')})}
-const SPAL={H:'#2A2220',S:'#F2C9A6',s:'#D69A70',Q:'#FFFFFF',E:'#1E1B22',K:'#1E1B22',W:'#F4ECD8',w:'#C9BC9E',B:'#3D72C8',b:'#23468A',R:'#A8283A',r:'#6E1622',D:'#23468A',d:'#13254A',L:'#6A4127',Y:'#E0B66A'};
+const SPAL={G:'#1E1B22',H:'#2A2220',S:'#F2C9A6',s:'#D69A70',Q:'#FFFFFF',E:'#1E1B22',K:'#1E1B22',W:'#F4ECD8',w:'#C9BC9E',B:'#3D72C8',b:'#23468A',R:'#A8283A',r:'#6E1622',D:'#23468A',d:'#13254A',L:'#6A4127',Y:'#E0B66A'};
 const SPRITE={"Novize": [".......HHHHHH.......", ".....HHHHHHHHHH.....", "....HHHHHHHHHHHH....", "....HHSHHHHHSHHH....", "....HSSSSSSSSSSH....", "....SSEESSSSEESS....", "....SSEESSSSEESS....", "....sSSSSSSSSSSs....", ".....SSSSssSSSS.....", "......sSSSSSSs......", "........SSSS........", ".......WWWWWW.......", "......WWWWWWWW......", ".....SWWWWWWWWS.....", ".....SWWWWWWWWS.....", ".....SWwWWWWwWS.....", ".....S.WWWWWW.S.....", "......DDDDDDDD......", "......DDDddDDD......", "......DDD..DDD......", ".......SS..SS.......", ".......SS..SS.......", ".......SS..SS.......", ".......SS..SS.......", "......LLL..LLL......", "...................."], "Athlet": ["....................", "......HHHHHHHH......", ".....HHHHHHHHHH.....", "....HHSSHHHHSSHH....", "....HSSSSSSSSSSH....", "....SSEESSSSEESS....", "....SSEESSSSEESS....", "....sSSSSSSSSSSs....", ".....SSSssssSSS.....", "......sSSSSSSs......", "........SSSS........", "......BBBBBBBB......", "....SSBBBBBBBBSS....", "....SSBBBBBBBBSS....", "....SsBBBbbBBBsS....", "....LLBBBBBBBBLL....", "....SS.BBBBBB.SS....", "......DDDDDDDD......", "......DDDddDDD......", "......DDD..DDD......", "......SSS..SSS......", "......SSS..SSS......", ".......SS..SS.......", ".......SS..SS.......", "......LLL..LLL......", "...................."], "Gladiator": ["....................", "......SSSSSSSS......", ".....SSQQSSSSSS.....", "....HSSSSSSSSSSH....", "....HKKKSSSSKKKH....", "....SSEESSSSEESS....", "....SSEESSSSEESS....", "....sSSSSSSSSSSs....", ".....SSSKKKKSSS.....", "......sSSSSSSs......", ".......SSSSSS.......", ".....RRRRRRRRRR.....", "...SSSRRRRRRRRSSS...", "...SSSRRRRRRRRSSS...", "...SsSRRRrrRRRSsS...", "...SSSRRRRRRRRSSS...", "...WWWLLLYYLLLWWW...", "......DDDDDDDD......", ".....DDDDddDDDD.....", ".....DDDD..DDDD.....", "......SSS..SSS......", "......SSS..SSS......", "......SSS..SSS......", ".......SS..SS.......", "......LLL..LLL......", "...................."], "Titan": ["....................", "......SSSSSSSS......", ".....SQQSSSSSSS.....", "....SSQSSSSSSSSS....", "....SSSSSSSSSSSS....", "....SSSKSSSSKSSS....", "....SSSSSSSSSSSS....", "....sSSSSSSSSSSs....", ".....SSSSKKSSSS.....", "......sSSSSSSs......", "......SSSSSSSS......", "...WWWWWWWWWWWWWW...", ".SSSWWWWWWWWWWWWSSS.", ".SSSWWWWWWWWWWWWSSS.", ".SsSWWWwWWWWwWWWSsS.", ".SSSWWWWWWWWWWWWSSS.", ".WWW.WWWWWWWWWW.WWW.", ".....DDDDDDDDDD.....", ".....DDDDddDDDD.....", "....DDDDD..DDDDD....", "....SSSSS..SSSSS....", ".....SSSS..SSSS.....", ".....SSSS..SSSS.....", "......SSS..SSS......", ".....LLLL..LLLL.....", "...................."]};
 const HEAD=SPRITE.Titan.slice(1,11).map(r=>r.slice(4,16));
 const sprite=(n,cls)=>px(SPRITE[n]||SPRITE.Novize,SPAL,{outline:'#2B1B1B',cls:cls||'spr'});
@@ -558,6 +565,8 @@ function info(k){
   if(c==='gym'){const s=sess(k.slice(2));return s&&{name:s.name,tag:s.ex.length+' Übungen · 6–10 Wdh. je Satz',goals:s.ex.map(e=>e.n),gym:s.ex,col:CAT.gym.col}}
   if(c==='cf'){const s=cfp(k.slice(2));return s&&{name:s.name,tag:'AMRAP '+s.min+' Min · '+xprTxt(s)+' · '+(s.src==='off'?'offiziell':'eigene Zusammenstellung'),goals:s.ex.map(cfGoal).concat(s.eq.length?['Geräte: '+s.eq.map(k=>EQ[k]).join(', ')]:[]),col:CAT.cf.col}}
   if(c==='morning')return{name:morn.name,tag:morn.sets+' Sätze',goals:morn.ex.map(qtxt),col:CAT.morning.col};
+  if(c==='padel')return{name:'Padel',tag:'50 XP je 30 Minuten',goals:PADEL.map(([m,x])=>m+' Minuten · '+x+' XP'),col:CAT.padel.col};
+  if(c==='run')return{name:'Laufen',tag:'10 XP je Kilometer',goals:['Strecke in Kilometern eintragen','Zeit optional, dann siehst du dein Tempo'],col:CAT.run.col};
   return{...OPM,col:CAT.opm.col};
 }
 function ekey(e){if(e.model==='gym')return 'g:'+(e.data?.sid||'gk');if(e.model==='sydney')return 'c:cindy';if(e.model==='cf')return 'c:'+(e.data?.wid||'');return e.model}
@@ -569,7 +578,7 @@ function ename(e){
   if(e.model==='sydney')return cfp('cindy')?.name||'Cindy';
   if(e.model==='cf'){const s=cfp(d.wid);return s?s.name:(d.name||'CrossFit')}
   if(e.model==='morning')return d.name||morn.name;
-  return 'Saitama';
+  return CAT[e.model]?.name||'Saitama';
 }
 
 /* ---------- derived ---------- */
@@ -598,6 +607,8 @@ function xpOf(m,d){
   if(m==='gym')return Array.isArray(d.log)?Math.round(gymEval(d).reduce((a,x)=>a+x.xp,0)):Math.round(GYMXP*gymDone(d)/Math.max(1,gymTotal(d)));
   if(m==='cf')return d.mode==='reps'?(+d.xpr||1)*(+d.reps||0):(+d.xpr||CFXP)*(+d.rounds||0);
   if(m==='sydney')return 100;
+  if(m==='padel')return Math.round((+d.min||0)/30*50);
+  if(m==='run')return Math.round(10*(+String(d.km||'').replace(',','.')||0));
   if(m==='morning'){const s=mornSets(d);return Math.round(100*(s.partial??s.done/Math.max(1,s.k)))}
   const f=(Math.min(+d.ps||0,100)+Math.min(+d.su||0,100)+Math.min(+d.sq||0,100))/300*.6+Math.min(+d.km||0,10)/10*.4;
   return Math.round(150*f);
@@ -619,7 +630,7 @@ const rankOf=L=>{let r=RANKS[0][0];for(const[n,l]of RANKS)if(L>=l)r=n;return r};
 const KIND=[['bu',/burpee/i],['ps',/liegest|push-?up/i],['sq',/kniebeug|squat/i],['pu',/klimmz|pull-?up/i],['su',/sit-?up/i],['lr',/leg raise/i],['mc',/climber/i]];
 function addEx(t,name,n){if(/handstand/i.test(name))return;for(const[k,re]of KIND)if(re.test(name)){t[k]+=n;return}}
 function totals(){
-  const t={ps:0,sq:0,pu:0,su:0,lr:0,mc:0,km:0,gs:0,bu:0};
+  const t={ps:0,sq:0,pu:0,su:0,lr:0,mc:0,km:0,gs:0,bu:0,pm:0};
   for(const e of entries){const d=e.data||{};
     if(e.model==='sydney'){const r=+d.rounds||0;t.pu+=r*5+(+d.xpu||0);t.ps+=r*10+(+d.xps||0);t.sq+=r*15+(+d.xsq||0)}
     else if(e.model==='cf'&&d.mode==='reps'){for(const x of flat(d.ex))addEx(t,x.n,+d.reps||0)}
@@ -627,6 +638,8 @@ function totals(){
     else if(e.model==='morning'){
       if(Array.isArray(d.done)){const k=d.done.filter(Boolean).length;for(const x of flat(d.ex))addEx(t,x.n,k*num(x.q))}
       else{const s=flat(d.sets);for(let i=0;i<3;i++){if(s[i*5])t.ps+=20;if(s[i*5+1])t.sq+=20;if(s[i*5+2])t.lr+=10;if(s[i*5+3])t.mc+=40}}}
+    else if(e.model==='run'){t.km+=+String(d.km||'').replace(',','.')||0}
+    else if(e.model==='padel'){t.pm+=+d.min||0}
     else if(e.model==='opm'){t.ps+=+d.ps||0;t.su+=+d.su||0;t.sq+=+d.sq||0;t.km+=+d.km||0}
     else if(e.model==='gym'){t.gs+=Array.isArray(d.log)?d.log.reduce((a,x)=>a+flat(x?.s).filter(t=>+t?.r>0).length,0):gymDone(d)*3}
   }
@@ -634,11 +647,15 @@ function totals(){
 }
 const days=()=>new Set(entries.map(e=>e.date));
 function streak(){const s=days();let d=new Date();if(!s.has(ds(d)))d=add(d,-1);let n=0;while(s.has(ds(d))){n++;d=add(d,-1)}return n}
+function runMin(t){t=String(t||'').trim();if(!t)return 0;const m=t.match(/^(\d+)[:.,](\d{1,2})$/);if(m)return +m[1]+ +m[2]/60;return +t.replace(',','.')||0}
+function runPace(d){const km=+String(d.km||'').replace(',','.'),mn=runMin(d.time);return km>0&&mn>0?fmtS(mn*60/km):''}
 function summary(e){const d=e.data||{};
   if(e.model==='gym'){const up=Array.isArray(d.log)?d.log.filter(x=>x?.res==='up').length:0;return gymDone(d)+' von '+gymTotal(d)+' Übungen'+(up?' · '+up+' gesteigert':'')+(d.note?' · '+d.note:'')}
   if(e.model==='cf'&&d.mode==='reps')return (d.reps||0)+' Wiederholungen';
   if(e.model==='cf'||e.model==='sydney'){const sp=flat(d.splits);return (d.rounds||0)+' Runden'+(sp.length?' · Ø '+fmtS(sp.reduce((a,b)=>a+b,0)/sp.length)+' pro Runde':'')}
   if(e.model==='morning'){const s=mornSets(d);return s.done+' von '+s.k+' Sätzen'}
+  if(e.model==='padel')return (+d.min||0)+' Minuten'+(d.note?' · '+d.note:'');
+  if(e.model==='run'){const p=runPace(d);return String(+String(d.km||'').replace(',','.')||0).replace('.',',')+' km'+(p?' · '+p+' min/km':'')}
   return [['ps','Liegestütze',100],['su','Sit-ups',100],['sq','Kniebeugen',100],['km','10 km',10]].filter(([k,,v])=>(+d[k]||0)>=v).map(x=>x[1]).join(', ')||'angefangen';
 }
 
@@ -706,11 +723,11 @@ function goalTxt(m,d){if(m==='cf')return d.goal+(d.mode==='reps'?' Wiederholunge
 function goalMet(m,d){if(m==='cf')return (d.mode==='reps'?+d.reps:+d.rounds)>=+d.goal;return true}
 function renderStatus(){
   const t=totals(),n=entries.length;
-  const str=10+Math.floor((t.ps+t.pu*3+t.gs*8)/150),agi=10+Math.floor(t.km*1.5+t.mc/200),vit=10+n;
+  const str=10+Math.floor((t.ps+t.pu*3+t.gs*8)/150),agi=10+Math.floor(t.km*1.5+t.mc/200+t.pm/30),vit=10+n;
   $('stats').innerHTML=[['STR',str],['AGI',agi],['VIT',vit]].map(([k,v])=>'<div><small>'+k+'</small><span class="num">'+v+'</span></div>').join('');
   const c={};CATS.forEach(k=>c[k]=entries.filter(e=>ecat(e)===k).length);const mx=Math.max(1,...Object.values(c));
   $('mbars').innerHTML=CATS.map(k=>'<div class="r"><span>'+esc(k==='morning'?morn.name:CAT[k].name)+'</span><span class="t"><i style="width:'+(c[k]/mx*100)+'%;background:'+CAT[k].col+'"></i></span><span class="v">'+c[k]+'x</span></div>').join('');
-  const items=[['Liegestütze',t.ps],['Kniebeugen',t.sq],['Klimmzüge',t.pu],['Sit-ups',t.su],['Leg Raises',t.lr],['Climbers',t.mc],['km gelaufen',Math.round(t.km*10)/10],['Gym-Sätze',t.gs],['Burpees',t.bu]];
+  const items=[['Liegestütze',t.ps],['Kniebeugen',t.sq],['Klimmzüge',t.pu],['Sit-ups',t.su],['Leg Raises',t.lr],['Climbers',t.mc],['km gelaufen',Math.round(t.km*10)/10],['Gym-Sätze',t.gs],['Burpees',t.bu],['Padel-Minuten',t.pm]];
   $('totals').innerHTML=items.map(([k,v])=>'<div><span class="num">'+v.toLocaleString('de-DE')+'</span><span class="mute" style="font-size:13px">'+k+'</span></div>').join('');
 }
 function renderLog(){
@@ -778,6 +795,8 @@ function fresh(k){
   if(c==='gym'){const s=sess(k.slice(2));return{sid:s.id,name:s.name,log:s.ex.map(e=>({n:e.n,g:e.g||'',g2:flat(e.g2).slice(),je:!!prevFor(e.n)?.je,s:Array.from({length:e.sets||3},()=>({r:0,w:0}))})),note:''}}
   if(c==='cf'){const s=cfp(k.slice(2)),last=entries.filter(e=>e.model==='cf'&&e.data?.wid===s.id).sort(byRecent)[0],ex=clone(s.ex);if(last)ex.forEach(x=>{const o=flat(last.data.ex).find(y=>y.n===x.n);if(o&&o.w&&x.w)x.w=o.w});return{wid:s.id,name:s.name,min:s.min,xpr:s.xpr,mode:s.mode||'rounds',ex,rounds:0,reps:0}}
   if(c==='morning')return{name:morn.name,ex:clone(morn.ex),done:Array(+morn.sets).fill(false)};
+  if(c==='padel')return{min:0,note:''};
+  if(c==='run')return{km:'',time:''};
   return{ps:0,su:0,sq:0,km:0};
 }
 const tLeft=()=>active.t.end?Math.max(0,active.t.end-Date.now()):active.t.left;
@@ -787,7 +806,7 @@ function renderWork(){
   const w=$('work');if(!active){w.classList.add('hidden');return}
   w.classList.remove('hidden');
   const m=active.m,d=active.d;
-  const name=m==='opm'?OPM.name:d.name,tag=m==='gym'?d.log.length+' Übungen':m==='cf'?'AMRAP '+d.min+' Minuten · '+xprTxt(d):m==='morning'?d.done.length+' Sätze':OPM.tag;
+  const name=m==='opm'?OPM.name:m==='padel'?'Padel':m==='run'?'Laufen':d.name,tag=m==='padel'?'50 XP je 30 Minuten':m==='run'?'10 XP je Kilometer':m==='gym'?d.log.length+' Übungen':m==='cf'?'AMRAP '+d.min+' Minuten · '+xprTxt(d):m==='morning'?d.done.length+' Sätze':OPM.tag;
   let h=(active.goal&&m!=='cf'?'<div class="goalbar">Ziel: '+esc(active.goal)+'</div>':'')+(active.date!==ds(new Date())?'<div class="past"><span>Eintrag für <b>'+esc(dLabel(active.date))+'</b></span></div>':'')+'<h2 class="wt">'+esc(name)+'</h2><div class="mute">'+esc(tag)+'</div>';
   if(m==='gym'){
     const ev=gymEval(d);
@@ -817,6 +836,12 @@ function renderWork(){
     const hx=holdEx(d);
     if(hx){const sec=num(hx.q);h+='<div class="row" style="margin-top:12px"><button data-a="hold" data-v="'+sec+'" id="holdb">'+(active.h?esc(hx.n)+': '+Math.ceil(Math.max(0,active.h-Date.now())/1000)+' s':sec+'-s-Timer für '+esc(hx.n))+'</button></div>'}
     h+='<div class="chk">'+d.done.map((v,i)=>'<button class="setb" aria-pressed="'+!!v+'" data-a="mset" data-v="'+i+'"><i></i><span><b>Satz '+(i+1)+'</b><small>'+esc(d.ex.map(qtxt).join(' · '))+'</small></span></button>').join('')+'</div>';
+  }else if(m==='padel'){
+    h+='<div class="lbl">Wie lange hast du gespielt?</div><div class="chk">'+PADEL.map(([mn,x])=>'<button aria-pressed="'+(+d.min===mn)+'" data-a="pmin" data-v="'+mn+'"><i></i><span><b>'+mn+' Minuten</b><small>'+x+' XP</small></span></button>').join('')+'</div>';
+    h+='<div class="lbl">Notiz (optional)</div><input id="pd-note" data-f="note" value="'+esc(d.note)+'" maxlength="80" placeholder="z. B. Doppel mit Kollegen">';
+  }else if(m==='run'){
+    h+='<div class="row" style="margin-top:12px"><label class="lbl" style="display:grid;gap:4px;margin:0">Strecke in km<input id="rn-km" type="text" inputmode="decimal" data-f="km" value="'+esc(d.km)+'" placeholder="z. B. 5,2"></label><label class="lbl" style="display:grid;gap:4px;margin:0">Zeit (optional)<input id="rn-time" type="text" inputmode="numeric" data-f="time" value="'+esc(d.time)+'" placeholder="mm:ss, z. B. 28:30"></label></div>';
+    h+='<div class="pace" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Tempo</small><b id="rpace">'+(runPace(d)?runPace(d)+'/km':'–')+'</b></div><div><small>XP</small><b id="rxp">'+xpOf('run',d)+'</b></div></div>';
   }else{
     h+='<div class="chk">'+[['ps','100 Liegestütze',100],['su','100 Sit-ups',100],['sq','100 Kniebeugen',100],['km','10 km Laufen',10]].map(([k,n,v])=>'<button aria-pressed="'+((+d[k]||0)>=v)+'" data-a="ox" data-v="'+k+':'+v+'"><i></i><span><b>'+n+'</b></span></button>').join('')+'</div>';
   }
@@ -835,7 +860,7 @@ function paceHTML(){
   if(!active.t.end&&el===0)h+='<div class="wide"><small>Rundenzeiten werden gemessen, sobald der Timer läuft.</small></div>';
   return h;
 }
-function liveUpdate(){if(!active)return;const x=$('xpprev');if(x)x.textContent=xpOf(active.m,active.d)}
+function liveUpdate(){if(!active)return;const x=$('xpprev');if(x)x.textContent=xpOf(active.m,active.d);if(active.m==='run'){const p=$('rpace'),r=$('rxp'),pc=runPace(active.d);if(p)p.textContent=pc?pc+'/km':'–';if(r)r.textContent=xpOf('run',active.d)}}
 
 /* ---------- picker ---------- */
 let sheet=null,wheelT=null;
@@ -903,7 +928,7 @@ function importData(txt){
   for(const s of cleanList(j.cfs,'cf'))if(!cfp(s.id)){cfs.push(s);c++}
   if(c)saveSettings();
   for(const e of flat(j.entries)){
-    if(!e||typeof e.id!=='string'||!/^\d{4}-\d\d-\d\d$/.test(e.date)||!['gym','sydney','cf','morning','opm'].includes(e.model)||entries.some(x=>x.id===e.id))continue;
+    if(!e||typeof e.id!=='string'||!/^\d{4}-\d\d-\d\d$/.test(e.date)||!['gym','sydney','cf','morning','opm','padel','run'].includes(e.model)||entries.some(x=>x.id===e.id))continue;
     const data=e.data&&typeof e.data==='object'?clone(e.data):{};
     put({id:e.id.slice(0,40),date:e.date,ts:+e.ts||pd(e.date).getTime(),model:e.model,xp:Math.max(0,Math.min(1000,Math.round(+e.xp||0))),data});n++;
   }
@@ -916,7 +941,7 @@ function act(a,v){
   if(a==='eq'){eqSel=eqSel.includes(v)?eqSel.filter(k=>k!==v):eqSel.concat(v);saveLocal();if(pick&&catOf(pick)==='cf'&&!keysOf('cf').includes(pick))pick=null;renderQuest();return}
   if(a==='eqe'){editing.eq=flat(editing.eq);editing.eq=editing.eq.includes(v)?editing.eq.filter(k=>k!==v):editing.eq.concat(v);renderSess();return}
   if(a==='fold'){folds[v]=!folds[v];try{localStorage.setItem('rts-folds',JSON.stringify(folds))}catch(e){}applyFold(v);return}
-  if(a==='cat'){cat=v;pick=(v==='morning'||v==='opm')?v:null;renderQuest();return}
+  if(a==='cat'){cat=v;pick=['morning','opm','padel','run'].includes(v)?v:null;renderQuest();return}
   if(a==='pick'){pick=v;renderQuest();return}
   if(a==='today'){forDate=null;renderQuest();renderLog();return}
   if(a==='day'){forDate=v;cat=null;pick=null;renderQuest();renderLog();$('quest').scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -962,6 +987,7 @@ function act(a,v){
   if(a==='shclose'){closeSheet();return}
   if(a==='shok'){d.log[sheet.i].je=sheet.je;d.log[sheet.i].s[sheet.k]={r:sheet.r,w:sheet.w};closeSheet();renderWork();return}
   if(a==='shclear'){d.log[sheet.i].s[sheet.k]={r:0,w:0};closeSheet();renderWork();return}
+  if(a==='pmin'){d.min=+v;renderWork();return}
   if(a==='ox'){const[k,n]=v.split(':');d[k]=(+d[k]||0)>=+n?0:+n;renderWork();return}
   if(a==='hold'){active.h=active.h?null:Date.now()+(+v||30)*1000;if(active.h)beep(1);renderWork();return}
   if(a==='cancel'){active=null;sheet=null;renderSheet();renderAll();$('quest').scrollIntoView({behavior:'smooth'});return}
@@ -971,6 +997,8 @@ function act(a,v){
     if(m==='gym'&&!gymDone(d)){toast('Trag zuerst mindestens einen Satz ein');return}
     if(m==='cf'&&!xp){toast(d.mode==='reps'?'Zähl zuerst deine Wiederholungen':'Zähl zuerst mindestens eine Runde');return}
     if(m==='opm'&&!xp){toast('Hake zuerst mindestens eine Disziplin ab');return}
+    if(m==='padel'&&!xp){toast('Wähle zuerst die Spieldauer');return}
+    if(m==='run'&&!xp){toast('Trag zuerst deine Strecke ein');return}
     if(m==='gym'){const ev=gymEval(d);d.log.forEach((x,i)=>x.res=ev[i].res)}
     const before=level(ledger().xp).L;
     if(active.goal)d.goal=m==='cf'?+active.goal:String(active.goal).slice(0,80);
@@ -1008,7 +1036,7 @@ if(BUILD==='web'){try{navigator.storage?.persist?.()}catch(e){}if('serviceWorker
 
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({active,pick,cat,forDate,editing,sheet,goalDraft}));
-function okActive(a){if(!a||!a.d)return false;if(!a.date)a.date=ds(new Date());if(a.m==='gym')return Array.isArray(a.d.log);if(a.m==='cf')return Array.isArray(a.d.ex);if(a.m==='morning')return Array.isArray(a.d.done)&&Array.isArray(a.d.ex);return a.m==='opm'}
+function okActive(a){if(!a||!a.d)return false;if(a.m==='padel'||a.m==='run')return true;if(!a.date)a.date=ds(new Date());if(a.m==='gym')return Array.isArray(a.d.log);if(a.m==='cf')return Array.isArray(a.d.ex);if(a.m==='morning')return Array.isArray(a.d.done)&&Array.isArray(a.d.ex);return a.m==='opm'}
 function start(s){
   loadLocal();
   if(s&&s.goalDraft&&typeof s.goalDraft==='object')goalDraft=s.goalDraft;
