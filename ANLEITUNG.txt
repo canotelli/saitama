@@ -1,0 +1,32 @@
+Road to Saitama selbst hosten (kostenlos über GitHub Pages)
+
+Am einfachsten geht das am Computer.
+
+1. Konto anlegen
+Auf github.com ein kostenloses Konto erstellen.
+
+2. Neues Repository
+Oben rechts auf "+" und dann auf "New repository" tippen. Als Namen zum Beispiel "road-to-saitama" eintragen, "Public" auswählen und auf "Create repository" klicken.
+
+3. Dateien hochladen
+Auf der Seite des neuen Repositorys auf "uploading an existing file" klicken. Alle Dateien aus diesem Ordner hineinziehen (index.html, manifest.webmanifest, sw.js und die drei icon-Dateien) und auf "Commit changes" klicken.
+
+4. Seite einschalten
+Im Repository auf "Settings" und dann links auf "Pages" gehen. Unter "Branch" den Zweig "main" und den Ordner "/ (root)" auswählen und auf "Save" klicken. Nach ein bis zwei Minuten erscheint dort die Adresse, etwa https://DEINNAME.github.io/road-to-saitama/
+
+5. Auf das Handy holen
+iPhone: Die Adresse in Safari öffnen, auf Teilen tippen und dann auf "Zum Home-Bildschirm".
+Android: Die Adresse in Chrome öffnen, das Menü mit den drei Punkten öffnen und auf "App installieren" oder "Zum Startbildschirm hinzufügen" tippen.
+Ab dann die App immer über dieses Symbol öffnen, denn die Daten liegen getrennt davon, ob man sie über das Symbol oder im Browser öffnet.
+
+Teilen
+Den Link einfach an Freunde schicken. Jede Person hat ihre eigenen Daten auf dem eigenen Handy, niemand sieht die Einheiten der anderen.
+
+Bisherige Einheiten mitnehmen
+In der Claude-Version unten bei "Daten" auf "Sicherung kopieren" tippen. In der neuen Version den Text bei "Sicherung einspielen" einfügen und auf "Einspielen" tippen.
+
+Sichern
+Die Daten liegen nur auf dem Gerät. Ab und zu "Als Datei sichern" antippen und die Datei aufheben, zum Beispiel vor einem Handywechsel.
+
+Aktualisieren
+Eine neue index.html einfach im Repository über "Add file" und "Upload files" hochladen und damit die alte ersetzen. Die gespeicherten Daten bleiben erhalten.
