@@ -227,15 +227,15 @@ input,select,textarea{font-size:16px;color:var(--ink);background:var(--card);bor
 <section id="ruleswin" class="win">
   <div class="cap"><span>Regeln</span><span class="mute">XP für eine vollständige Einheit</span></div>
   <div class="rules">
-    <div><span>Gym Workout</span><span class="t" style="background:#5b7fd6;width:100%"></span><span>bis 200 XP</span></div>
-    <div><span>Saitama</span><span class="t" style="background:#e0607a;width:75%"></span><span>150 XP</span></div>
-    <div><span>Morgenroutine</span><span class="t" style="background:#f0b43c;width:50%"></span><span>100 XP</span></div>
-    <div><span>CrossFit</span><span class="t" style="background:#4fb38a;width:60%"></span><span>10–20 XP je Runde</span></div>
-    <div><span>Padel</span><span class="t" style="background:#B8843A;width:50%"></span><span>50 XP je 30 Min</span></div>
-    <div><span>Laufen</span><span class="t" style="background:#2F8F83;width:40%"></span><span>10 XP je km</span></div>
-    <div><span>Tag ohne Training</span><span class="t" style="background:var(--ink);width:25%"></span><span>−50 XP</span></div>
+    <div><span>Gym Workout</span><span class="t" style="background:#5b7fd6;width:67%"></span><span>bis 200 XP</span></div>
+    <div><span>Saitama+</span><span class="t" style="background:#e0607a;width:100%"></span><span>300 XP</span></div>
+    <div><span>Morgenroutine</span><span class="t" style="background:#f0b43c;width:33%"></span><span>100 XP</span></div>
+    <div><span>CrossFit</span><span class="t" style="background:#4fb38a;width:20%"></span><span>10–20 XP je Runde</span></div>
+    <div><span>Padel</span><span class="t" style="background:#B8843A;width:17%"></span><span>50 XP je 30 Min</span></div>
+    <div><span>Laufen</span><span class="t" style="background:#2F8F83;width:13%"></span><span>10 XP je km</span></div>
+    <div><span>Tag ohne Training</span><span class="t" style="background:var(--ink);width:17%"></span><span>−50 XP</span></div>
   </div>
-  <p class="mute" style="font-size:13px;margin:14px 0 0">Im Gym bringt jede Übung bei acht Übungen bis zu 25 XP: 25, wenn du dich gegenüber dem letzten Mal gesteigert hast, 15, wenn du gleich geblieben bist, und 10, wenn es weniger war. Verglichen wird das insgesamt bewegte Gewicht aller Sätze, also Wiederholungen mal Gewicht. Bei Übungen ohne Gewicht zählen die Wiederholungen. Bei der ersten Einheit einer Übung gibt es die vollen 25. Bei CrossFit hat jedes Workout einen eigenen Wert je Runde, sodass eine solide Leistung etwa 100 bis 150 XP bringt. Bei Open 12.1 gibt es 1 XP je Burpee. Morgenroutine und Saitama geben anteilig XP, wenn du nicht alles schaffst. Für jeden Tag ohne Training werden um Mitternacht 50 XP abgezogen, dadurch kannst du Level und Klasse auch wieder verlieren. Die Klassen sind Novize, Athlet ab Level 10, Gladiator ab Level 25 und Titan ab Level 40.</p>
+  <p class="mute" style="font-size:13px;margin:14px 0 0">Im Gym bringt jede Übung bei acht Übungen bis zu 25 XP: 25, wenn du dich gegenüber dem letzten Mal gesteigert hast, 15, wenn du gleich geblieben bist, und 10, wenn es weniger war. Verglichen wird das insgesamt bewegte Gewicht aller Sätze, also Wiederholungen mal Gewicht. Bei Übungen ohne Gewicht zählen die Wiederholungen. Bei der ersten Einheit einer Übung gibt es die vollen 25. Bei CrossFit hat jedes Workout einen eigenen Wert je Runde, sodass eine solide Leistung etwa 100 bis 150 XP bringt. Bei Open 12.1 gibt es 1 XP je Burpee. Morgenroutine und Saitama+ geben anteilig XP, wenn du nicht alles schaffst. Bei Saitama+ zählt jede Wiederholung 0,5 XP und jeder Kilometer 10 XP. Für jeden Tag ohne Training werden um Mitternacht 50 XP abgezogen, dadurch kannst du Level und Klasse auch wieder verlieren. Die Klassen sind Novize, Athlet ab Level 10, Gladiator ab Level 25 und Titan ab Level 40.</p>
 </section>
 
 <section id="datawin" class="win">
@@ -420,7 +420,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #hdr .logo .l2{font-size:1em}
 .sprbox,.spr{width:44px;height:56px}
 .spr.sm{width:40px;height:51px}
-.tiers.cls div{grid-template-columns:48px 5.5em 1fr}
+.tiers.cls div{grid-template-columns:52px 5.5em 1fr}
 .fold>*:not(.cap){display:none!important}
 .fold{padding-bottom:0}
 .win>.cap[data-a=fold]{cursor:pointer;user-select:none}
@@ -440,6 +440,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .pace .wide b{font-family:'PxNum','Pixelify Sans',monospace;font-weight:700;font-size:15px}
 .pace .ok{color:#3F6E2C}.pace .bad{color:#8E1F2B}
 @media(max-width:400px){.pace{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opmx{display:grid;gap:4px;margin-top:10px}
+.opmx .it{border-top:2px solid #3A3540;padding:10px 0}
+.opmx .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-weight:700}
+.opmx .hd .num{font-size:13px}
+.opmx .bar{height:12px;background:#D8CBAE;border:2px solid #3A3540;margin-bottom:8px}
+.opmx .bar i{display:block;height:100%;background:#C8373A}
+.opmx .it.done .bar i{background:#6FA046}
+.opmx .it.done .hd b::after{content:" ✓";color:#3F6E2C}
+.sprbox,.spr{width:60px;height:80px}
+.spr.sm{width:72px;height:96px}
+.tiers.cls div{grid-template-columns:80px 5.5em 1fr}
 </style>
 <script>
 {
@@ -449,13 +460,14 @@ const CAT={
   gym:{name:'Gym Workout',col:'#3D72C8'},
   cf:{name:'CrossFit',col:'#4F8A2E'},
   morning:{name:'Morgenroutine',col:'#D9A21E'},
-  opm:{name:'Saitama',col:'#C8373A'},
+  opm:{name:'Saitama+',col:'#C8373A'},
   padel:{name:'Padel',col:'#B8843A'},
   run:{name:'Laufen',col:'#2F8F83'}
 };
 const CATS=['gym','cf','morning','opm','padel','run'];
 const PADEL=[[30,50],[60,100],[90,150]];
-const OPM={name:'Saitama',tag:'100 Liegestütze, 100 Sit-ups, 100 Kniebeugen, 10 km',goals:['100 Liegestütze','100 Sit-ups','100 Kniebeugen','10 km Laufen']};
+const OPM={name:'Saitama+',tag:'100 Liegestütze, 100 Sit-ups, 100 Kniebeugen, 100 Klimmzüge, 10 km',goals:['100 Liegestütze','100 Sit-ups','100 Kniebeugen','100 Klimmzüge','10 km Laufen']};
+const OPMX=[['ps','Liegestütze',100,5],['su','Sit-ups',100,5],['sq','Kniebeugen',100,5],['pu','Klimmzüge',100,5],['km','Laufen (km)',10,1]];
 const DEFSESS=[{id:'gk',name:'GK Gym',ex:[{n:'Bankdrücken',g:'Brust'},{n:'Vertikales Drücken oder Butterfly',g:'Brust'},{n:'Dips',g:'Brust'},{n:'Latziehen oder Zug am Turm',g:'Lat'},{n:'Rudern',g:'Rücken'},{n:'Shrugs am Turm oder Seitheben',g:'Schulter'},{n:'Kabel über Kopf (Samurai)',g:'Trizeps'},{n:'SZ-Curls oder Bizepsmaschine',g:'Bizeps'}]}];
 const EQ={stange:'Klimmzugstange',seil:'Springseil',kb:'Kettlebell',lh:'Langhantel',box:'Box',ball:'Medizinball',lauf:'Laufstrecke'};
 const EQK=Object.keys(EQ);
@@ -520,11 +532,12 @@ const FIG={
 const FIGK={s:'schultern',c:'brust',b:'bizeps',a:'bauch',l:'beine',r:'ruecken',t:'trizeps',g:'po',w:'waden'};
 const BACKV={ruecken:1,trizeps:1,po:1,waden:1};
 function mgIcon(k,cls){const v=BACKV[k]?'back':'front',pal={};'hscbafplnrtgwx'.split('').forEach(ch=>pal[ch]=FIGK[ch]===k?'#C8373A':(ch==='h'?'#8B8170':'#B9AE97'));if(v==='front'&&k==='beine')pal.l='#C8373A';return px(FIG[v],pal,{cls:'mg'+(cls?' '+cls:'')})}
-const SPAL={G:'#1E1B22',H:'#2A2220',S:'#F2C9A6',s:'#D69A70',Q:'#FFFFFF',E:'#1E1B22',K:'#1E1B22',W:'#F4ECD8',w:'#C9BC9E',B:'#3D72C8',b:'#23468A',R:'#A8283A',r:'#6E1622',D:'#23468A',d:'#13254A',L:'#6A4127',Y:'#E0B66A'};
-const SPRITE={"Novize": [".......HHHHHH.......", ".....HHHHHHHHHH.....", "....HHHHHHHHHHHH....", "....HHSHHHHHSHHH....", "....HSSSSSSSSSSH....", "....SSEESSSSEESS....", "....SSEESSSSEESS....", "....sSSSSSSSSSSs....", ".....SSSSssSSSS.....", "......sSSSSSSs......", "........SSSS........", ".......WWWWWW.......", "......WWWWWWWW......", ".....SWWWWWWWWS.....", ".....SWWWWWWWWS.....", ".....SWwWWWWwWS.....", ".....S.WWWWWW.S.....", "......DDDDDDDD......", "......DDDddDDD......", "......DDD..DDD......", ".......SS..SS.......", ".......SS..SS.......", ".......SS..SS.......", ".......SS..SS.......", "......LLL..LLL......", "...................."], "Athlet": ["....................", "......HHHHHHHH......", ".....HHHHHHHHHH.....", "....HHSSHHHHSSHH....", "....HSSSSSSSSSSH....", "....SSEESSSSEESS....", "....SSEESSSSEESS....", "....sSSSSSSSSSSs....", ".....SSSssssSSS.....", "......sSSSSSSs......", "........SSSS........", "......BBBBBBBB......", "....SSBBBBBBBBSS....", "....SSBBBBBBBBSS....", "....SsBBBbbBBBsS....", "....LLBBBBBBBBLL....", "....SS.BBBBBB.SS....", "......DDDDDDDD......", "......DDDddDDD......", "......DDD..DDD......", "......SSS..SSS......", "......SSS..SSS......", ".......SS..SS.......", ".......SS..SS.......", "......LLL..LLL......", "...................."], "Gladiator": ["....................", "......SSSSSSSS......", ".....SSQQSSSSSS.....", "....HSSSSSSSSSSH....", "....HKKKSSSSKKKH....", "....SSEESSSSEESS....", "....SSEESSSSEESS....", "....sSSSSSSSSSSs....", ".....SSSKKKKSSS.....", "......sSSSSSSs......", ".......SSSSSS.......", ".....RRRRRRRRRR.....", "...SSSRRRRRRRRSSS...", "...SSSRRRRRRRRSSS...", "...SsSRRRrrRRRSsS...", "...SSSRRRRRRRRSSS...", "...WWWLLLYYLLLWWW...", "......DDDDDDDD......", ".....DDDDddDDDD.....", ".....DDDD..DDDD.....", "......SSS..SSS......", "......SSS..SSS......", "......SSS..SSS......", ".......SS..SS.......", "......LLL..LLL......", "...................."], "Titan": ["....................", "......SSSSSSSS......", ".....SQQSSSSSSS.....", "....SSQSSSSSSSSS....", "....SSSSSSSSSSSS....", "....SSSKSSSSKSSS....", "....SSSSSSSSSSSS....", "....sSSSSSSSSSSs....", ".....SSSSKKSSSS.....", "......sSSSSSSs......", "......SSSSSSSS......", "...WWWWWWWWWWWWWW...", ".SSSWWWWWWWWWWWWSSS.", ".SSSWWWWWWWWWWWWSSS.", ".SsSWWWwWWWWwWWWSsS.", ".SSSWWWWWWWWWWWWSSS.", ".WWW.WWWWWWWWWW.WWW.", ".....DDDDDDDDDD.....", ".....DDDDddDDDD.....", "....DDDDD..DDDDD....", "....SSSSS..SSSSS....", ".....SSSS..SSSS.....", ".....SSSS..SSSS.....", "......SSS..SSS......", ".....LLLL..LLLL.....", "...................."]};
-const HEAD=SPRITE.Titan.slice(1,11).map(r=>r.slice(4,16));
+const SPAL={G:'#F4F4F4',H:'#6B4433',h:'#8A5A44',S:'#F7C9A6',s:'#E0A27E',T:'#A8693F',t:'#7A4527',Q:'#FFFFFF',E:'#E8957A',K:'#1E1B22',W:'#F4F4F4',g:'#9A9AA6',D:'#23468A',Y:'#E8BE3C',P:'#13254A'};
+const EPAL={S:'#F2C9A6',s:'#D69A70',Q:'#FFFFFF',K:'#1E1B22'};
+const SPRITE={"Novize": [".......HHHHHHH........", ".....HHHHHHHHHHH......", "....SSSQSSHHHHHHH.....", "...SSQQSSSSSHHHHHH....", "...SSSSSSSSSSSShhh....", "...SSSSSSSSSSSSSSS....", "..GGGGGSSGGGGGSSSS....", "..GSKSGGGGSKSGGGGSEs..", "..GGGGGSSGGGGGSSSSEs..", "...SSSSSSSSSSSSSSSs...", "...sSSSSSKKSSSSSSs....", "....sSSSSSSSSSSSs.....", "......ssSSSSSss.......", "........SSSSS.........", ".......SSSSSSS........", "......SSSSSSSSS.......", ".....S.SSSSSSS.S......", ".....S.SSsSsSS.S......", ".....S.SSSSSSS.S......", ".....S.SSSSSSS.S......", ".....S.SSSSSSS.S......", ".....S.DDDDDDD.S......", "......YDDDDDDDY.......", "......YDDD.DDDY.......", "......YDD...DDY.......", ".......SS..SS.........", ".......SS..SS.........", "......WWW..WWW........", "......ggg..ggg........", "......................"], "Athlet": [".......HHHHHHH........", ".....HHHHHHHHHHH......", "....SSSQSSHHHHHHH.....", "...SSQQSSSSSHHHHHH....", "...SSSSSSSSSSSShhh....", "...SSSSSSSSSSSSSSS....", "..GGGGGSSGGGGGSSSS....", "..GSKSGGGGSKSGGGGSEs..", "..GGGGGSSGGGGGSSSSEs..", "...SSSSSSSSSSSSSSSs...", "...sSSSSSKKSSSSSSs....", "....sSSSSSSSSSSSs.....", "......ssSSSSSss.......", "........SSSSS.........", "......SSSSSSSSS.......", "....SSSSSSSSSSSSS.....", "...SSS.SSsSsSS.SSS....", "...SS..SSSSSSS..SS....", "...SS..SSsSsSS..SS....", "...SS..SSSSSSS..SS....", "...SS..SSsSsSS..SS....", "...SS..DDDDDDD..SS....", "......YDDDDDDDY.......", "......YDDD.DDDY.......", "......YDD...DDY.......", ".......SSS.SSS........", ".......SS..SS.........", "......WWW..WWW........", "......ggg..ggg........", "......................"], "Gladiator": [".......HHHHHHH........", ".....HHHHHHHHHHH......", "....SSSQSSHHHHHHH.....", "...SSQQSSSSSHHHHHH....", "...SSSSSSSSSSSShhh....", "...SSSSSSSSSSSSSSS....", "..GGGGGSSGGGGGSSSS....", "..GSKSGGGGSKSGGGGSEs..", "..GGGGGSSGGGGGSSSSEs..", "...SSSSSSSSSSSSSSSs...", "...sSSSSSKKSSSSSSs....", "....sSSSSSSSSSSSs.....", "......ssSSSSSss.......", "........SSSSS.........", ".....SSSSSSSSSSS......", "..SSSSSSSSSSSSSSSSS...", ".SSSSssSSSSSssSSSSS...", ".SSS..SSSSSSSSS..SSS..", ".SSS..SSSsSsSSS..SSS..", ".SsS..SSSSSSSSS..SsS..", ".SSS..SSSsSsSSS..SSS..", "..SS..DDDDDDDDD..SS...", ".....YDDDDDDDDDY......", ".....YDDDD.DDDDY......", ".....YDDD...DDDY......", "......SSSS.SSSS.......", "......SSS..SSS........", ".....WWWW..WWWW.......", ".....gggg..gggg.......", "......................"], "Titan": [".......HHHHHHH........", ".....HHHHHHHHHHH......", "....TTTQTTHHHHHHH.....", "...TTQQTTTTTHHHHHH....", "...TTTTTTTTTTTThhh....", "...TTTTTTTTTTTTTTT....", "..GGGGGTTGGGGGTTTT....", "..GTKTGGGGTKTGGGGTEt..", "..GGGGGTTGGGGGTTTTEt..", "...TTTTTTTTTTTTTTTt...", "...tTTTTTKKTTTTTTt....", "....tTTTTTTTTTTTt.....", "......ttTTTTTtt.......", "........TTTTT.........", "....TTTTTTTTTTTTT.....", "TTTTTTTTTTTTTTTTTTTTT.", "TTTTTttTTTTTTttTTTTT..", "TTTT..TTTTTTTTT..TTTT.", "TTtT..TTTtTtTTT..TtTT.", "TTTT..TTTTTTTTT..TTTT.", ".TTT..TTTtTtTTT..TTT..", ".TT...TTTTTTTTT...TT..", "......PPPPPPPPP.......", "......TPPPPPPPT.......", ".....TTTT..TTTT.......", ".....TTtTT.TTtTT......", "......TTT..TTT........", ".....TTTT..TTTT.......", "......................", "......................"]};
+const HEAD=["....SSSS....", "...SQQSSS...", "..SSQSSSSS..", "..SSSSSSSS..", ".SSSSSSSSSS.", "sSSKSSSSKSSs", "sSSSSSSSSSSs", ".sSSSSSSSSs.", "..SSSKKSSS..", "..sSSSSSSs..", "...sSSSSs...", "....ssss...."];
 const sprite=(n,cls)=>px(SPRITE[n]||SPRITE.Novize,SPAL,{outline:'#2B1B1B',cls:cls||'spr'});
-const headIcon=cls=>px(HEAD,SPAL,{outline:'#2B1B1B',cls:cls||'pxi'});
+const headIcon=cls=>px(HEAD,EPAL,{outline:'#2B1B1B',cls:cls||'pxi'});
 const mgBadge=x=>(x.g&&MG[x.g]?mgIcon(x.g):'')+flat(x.g2).filter(k=>MG[k]).map(k=>mgIcon(k,'sm')).join('');
 const DEFG2={'Bankdrücken':['trizeps','schultern'],'Vertikales Drücken oder Butterfly':['schultern'],'Dips':['trizeps'],'Latziehen oder Zug am Turm':['bizeps'],'Rudern':['bizeps']};
 function normSessions(list){return list.map(s=>({...s,ex:s.ex.map(x=>{const g=toKey(x.g);const g2=Array.isArray(x.g2)?x.g2.filter(k=>MG[k]&&k!==g):(DEFG2[x.n]||[]).filter(k=>k!==g);return{n:x.n,g,g2,sets:Math.min(8,Math.max(1,Math.round(+x.sets||3)))}})}))}
@@ -610,8 +623,7 @@ function xpOf(m,d){
   if(m==='padel')return Math.round((+d.min||0)/30*50);
   if(m==='run')return Math.round(10*(+String(d.km||'').replace(',','.')||0));
   if(m==='morning'){const s=mornSets(d);return Math.round(100*(s.partial??s.done/Math.max(1,s.k)))}
-  const f=(Math.min(+d.ps||0,100)+Math.min(+d.su||0,100)+Math.min(+d.sq||0,100))/300*.6+Math.min(+d.km||0,10)/10*.4;
-  return Math.round(150*f);
+  return Math.round((Math.min(+d.ps||0,100)+Math.min(+d.su||0,100)+Math.min(+d.sq||0,100)+Math.min(+d.pu||0,100))/2+Math.min(+d.km||0,10)*10);
 }
 function ledger(){
   const by={};for(const e of entries)by[e.date]=(by[e.date]||0)+(+e.xp||0);
@@ -640,7 +652,7 @@ function totals(){
       else{const s=flat(d.sets);for(let i=0;i<3;i++){if(s[i*5])t.ps+=20;if(s[i*5+1])t.sq+=20;if(s[i*5+2])t.lr+=10;if(s[i*5+3])t.mc+=40}}}
     else if(e.model==='run'){t.km+=+String(d.km||'').replace(',','.')||0}
     else if(e.model==='padel'){t.pm+=+d.min||0}
-    else if(e.model==='opm'){t.ps+=+d.ps||0;t.su+=+d.su||0;t.sq+=+d.sq||0;t.km+=+d.km||0}
+    else if(e.model==='opm'){t.ps+=+d.ps||0;t.su+=+d.su||0;t.sq+=+d.sq||0;t.pu+=+d.pu||0;t.km+=+d.km||0}
     else if(e.model==='gym'){t.gs+=Array.isArray(d.log)?d.log.reduce((a,x)=>a+flat(x?.s).filter(t=>+t?.r>0).length,0):gymDone(d)*3}
   }
   return t;
@@ -656,7 +668,7 @@ function summary(e){const d=e.data||{};
   if(e.model==='morning'){const s=mornSets(d);return s.done+' von '+s.k+' Sätzen'}
   if(e.model==='padel')return (+d.min||0)+' Minuten'+(d.note?' · '+d.note:'');
   if(e.model==='run'){const p=runPace(d);return String(+String(d.km||'').replace(',','.')||0).replace('.',',')+' km'+(p?' · '+p+' min/km':'')}
-  return [['ps','Liegestütze',100],['su','Sit-ups',100],['sq','Kniebeugen',100],['km','10 km',10]].filter(([k,,v])=>(+d[k]||0)>=v).map(x=>x[1]).join(', ')||'angefangen';
+  return OPMX.filter(([key])=>d[key]!==undefined).map(([key,n,mx])=>(key==='km'?(+d.km||0)+' km':(+d[key]||0)+' '+n)).join(' · ');
 }
 
 /* ---------- render ---------- */
@@ -797,7 +809,7 @@ function fresh(k){
   if(c==='morning')return{name:morn.name,ex:clone(morn.ex),done:Array(+morn.sets).fill(false)};
   if(c==='padel')return{min:0,note:''};
   if(c==='run')return{km:'',time:''};
-  return{ps:0,su:0,sq:0,km:0};
+  return{ps:0,su:0,sq:0,pu:0,km:0};
 }
 const tLeft=()=>active.t.end?Math.max(0,active.t.end-Date.now()):active.t.left;
 const fmt=ms=>{const s=Math.ceil(ms/1000);return pad(Math.floor(s/60))+':'+pad(s%60)};
@@ -843,7 +855,7 @@ function renderWork(){
     h+='<div class="row" style="margin-top:12px"><label class="lbl" style="display:grid;gap:4px;margin:0">Strecke in km<input id="rn-km" type="text" inputmode="decimal" data-f="km" value="'+esc(d.km)+'" placeholder="z. B. 5,2"></label><label class="lbl" style="display:grid;gap:4px;margin:0">Zeit (optional)<input id="rn-time" type="text" inputmode="numeric" data-f="time" value="'+esc(d.time)+'" placeholder="mm:ss, z. B. 28:30"></label></div>';
     h+='<div class="pace" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Tempo</small><b id="rpace">'+(runPace(d)?runPace(d)+'/km':'–')+'</b></div><div><small>XP</small><b id="rxp">'+xpOf('run',d)+'</b></div></div>';
   }else{
-    h+='<div class="chk">'+[['ps','100 Liegestütze',100],['su','100 Sit-ups',100],['sq','100 Kniebeugen',100],['km','10 km Laufen',10]].map(([k,n,v])=>'<button aria-pressed="'+((+d[k]||0)>=v)+'" data-a="ox" data-v="'+k+':'+v+'"><i></i><span><b>'+n+'</b></span></button>').join('')+'</div>';
+    h+='<div class="opmx">'+OPMX.map(([k,n,mx,st])=>{const v=+d[k]||0,done=v>=mx;return '<div class="it'+(done?' done':'')+'"><div class="hd"><b>'+n+'</b><span class="num">'+v+' / '+mx+'</span></div><div class="bar"><i style="width:'+Math.min(100,v/mx*100)+'%"></i></div><div class="row"><button class="ghost" data-a="oc" data-v="'+k+':-'+st+'" aria-label="'+n+' minus '+st+'">−'+st+'</button><button data-a="oc" data-v="'+k+':'+st+'" aria-label="'+n+' plus '+st+'">+'+st+'</button></div></div>'}).join('')+'</div>';
   }
   h+='<button class="save" data-a="save">Einheit abschließen · +<span id="xpprev">'+xpOf(m,d)+'</span> XP</button><button class="ghost" style="width:100%;margin-top:8px" data-a="cancel">Abbrechen</button>';
   w.querySelector('#wbody').innerHTML=h;
@@ -988,6 +1000,7 @@ function act(a,v){
   if(a==='shok'){d.log[sheet.i].je=sheet.je;d.log[sheet.i].s[sheet.k]={r:sheet.r,w:sheet.w};closeSheet();renderWork();return}
   if(a==='shclear'){d.log[sheet.i].s[sheet.k]={r:0,w:0};closeSheet();renderWork();return}
   if(a==='pmin'){d.min=+v;renderWork();return}
+  if(a==='oc'){const[k,n]=v.split(':'),mx=k==='km'?10:100;d[k]=Math.max(0,Math.min(mx*3,(+d[k]||0)+Number(n)));renderWork();return}
   if(a==='ox'){const[k,n]=v.split(':');d[k]=(+d[k]||0)>=+n?0:+n;renderWork();return}
   if(a==='hold'){active.h=active.h?null:Date.now()+(+v||30)*1000;if(active.h)beep(1);renderWork();return}
   if(a==='cancel'){active=null;sheet=null;renderSheet();renderAll();$('quest').scrollIntoView({behavior:'smooth'});return}
